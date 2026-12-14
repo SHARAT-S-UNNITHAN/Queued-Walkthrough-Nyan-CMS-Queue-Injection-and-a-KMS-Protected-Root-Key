@@ -1,0 +1,32 @@
+QUEUED - ANSWER KEY
+Target: 54.160.61.233
+Date: 2026-12-14
+Walkthrough by Sharat S Unnithan
+
+Question 1: What is the user flag?
+Answer:    6455efc98c9902567ebaccc61dc17124
+Source:    /home/gregor/user.txt, read over SSH as uid=1001(gregor)
+Command:   ssh -i gregor_key gregor@54.160.61.233 'cat ~/user.txt'
+
+Question 2: What is the root flag?
+Answer:     f33109e01d99d64775459d1dd41d593e
+Source:    /root/root.txt, read over SSH as uid=0(root) after KMS-decrypting
+           the root key from s3://backups-53584fc8/access.enc
+Command:   ssh -i root_key root@54.160.61.233 'cat /root/root.txt'
+
+Attack chain:
+  LFI in /editor?file= (path traversal)
+    -> AWS keys in /proc/self/environ (IAM user "web")
+    -> send message to SQS queue "reports"
+    -> cron /opt/report.sh runs as gregor and writes
+       /home/gregor/reports/$filename with an unsanitised filename
+    -> filename ../.ssh/authorized_keys = gregor SSH access
+    -> gregor's ~/.aws credentials (IAM user "gregor")
+    -> s3://backups-53584fc8/access.enc
+    -> kms:Decrypt -> root@queued private key
+    -> root SSH -> /root/root.txt
+
+Notes:
+- All AWS keys/secrets and the decrypted SSH key are redacted in this file
+  and in the walkthrough, per the room's rules.
+- Both flags were read from the live host and verified by uid.

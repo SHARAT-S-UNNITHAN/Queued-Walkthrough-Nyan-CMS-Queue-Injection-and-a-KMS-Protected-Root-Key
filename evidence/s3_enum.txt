@@ -1,0 +1,25 @@
+[
+  {
+    "Key": "access.enc",
+    "LastModified": "2026-12-14 13:20:09+00:00",
+    "ETag": "\"2d7474104f16b468c565654822f169af\"",
+    "ChecksumAlgorithm": [
+      "CRC32"
+    ],
+    "ChecksumType": "FULL_OBJECT",
+    "Size": 897,
+    "StorageClass": "STANDARD"
+  },
+  {
+    "Key": "nyan-cms/nyan-cms-build.zip",
+    "LastModified": "2026-12-14 13:20:05+00:00",
+    "ETag": "\"854be22138e114d1f7e4e2f79c7ec2cd\"",
+    "ChecksumAlgorithm": [
+      "CRC32"
+    ],
+    "ChecksumType": "FULL_OBJECT",
+    "Size": 5057,
+    "StorageClass": "STANDARD"
+  }
+]
+POLICY ERR: An error occurred (NoSuchBucketPolicy) when calling the GetBucketPolicy operation: The bucket policy does not exist

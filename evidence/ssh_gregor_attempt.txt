@@ -1,0 +1,4 @@
+Warning: Permanently added '54.160.61.233' (ED25519) to the list of known hosts.
+uid=1001(gregor) gid=1001(gregor) groups=1001(gregor)
+ip-10-20-1-223
+6455efc98c9902567ebaccc61dc17124

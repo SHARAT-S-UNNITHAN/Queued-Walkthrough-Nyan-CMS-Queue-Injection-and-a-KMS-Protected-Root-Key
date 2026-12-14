@@ -1,0 +1,10 @@
+=== SESSION LOG ===
+Date (local): 2026-12-14
+Target: 54.160.61.233
+Room: Queued (Medium) - AWS Cloud Lab
+Authorization: CTF lab / training target, single host in scope
+Scope: all TCP ports on 54.160.61.233; UDP only if needed
+Attacker host: kali (shrdx), workspace /home/shrdx/Queued
+Tool versions:
+  nmap 7.991, curl 8.22.0, gobuster 3.8.2, ffuf, feroxbuster 2.13.1,
+  whatweb 0.6.4, nikto, python3 3.14.8, wget 1.25.0

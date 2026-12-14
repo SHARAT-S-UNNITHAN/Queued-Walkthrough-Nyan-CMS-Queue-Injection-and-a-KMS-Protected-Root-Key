@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyan CMS ♡ Editor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="site-wrapper">
+
+    <nav class="navbar">
+        <a href="/" class="logo">♡ Nyan CMS</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/editor">Editor</a>
+        </div>
+    </nav>
+
+    <main class="editor-content">
+
+        <div class="editor-header">
+            <h1>♡ Little Editor</h1>
+            <p>Manage your little corner of the internet!</p>
+        </div>
+
+        
+            
+                
+                    <div class="success-message">
+                        ✿ File not found!
+                    </div>
+                
+            
+        
+
+        <!-- File Browser -->
+        <section class="file-browser">
+
+            <h2>♡ Your Files</h2>
+
+            <p class="file-description">
+                Select a file to open and edit it!
+            </p>
+
+            <div class="file-list">
+
+                
+                    <a
+                        href="/editor?file=test.html"
+                        class="file-item "
+                    >
+                        <span>📄 test.html</span>
+                        <span>→</span>
+                    </a>
+                
+
+            </div>
+
+        </section>
+
+        <!-- Text Editor -->
+        <form method="POST" action="/editor" class="editor-box">
+
+            <h2>♡ Text Editor</h2>
+
+            <label for="filename">Filename</label>
+
+            <input
+                type="text"
+                id="filename"
+                name="filename"
+                placeholder="example.html"
+                value="/opt/nyan-cms/app.py"
+                required
+            >
+
+            <label for="content">Your text</label>
+
+            <textarea
+                id="content"
+                name="content"
+                placeholder="Start writing your masterpiece here... ฅ^•ﻌ•^ฅ"
+                spellcheck="false"
+            ></textarea>
+
+            <div class="editor-footer">
+
+                <span class="editor-hint">
+                    ✧ Changes are saved to your content folder.
+                </span>
+
+                <button type="submit" class="cute-button">
+                    ♡ Save File
+                </button>
+
+            </div>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to homepage</a>
+
+    </main>
+
+    <footer>
+        <p>Made with ♡ by <strong>LainIllusion</strong></p>
+    </footer>
+
+</div>
+
+</body>
+</html>

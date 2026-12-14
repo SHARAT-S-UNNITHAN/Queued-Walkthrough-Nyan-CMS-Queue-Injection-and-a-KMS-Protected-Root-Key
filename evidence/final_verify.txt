@@ -1,0 +1,20 @@
+=== FINAL VERIFICATION Mon Dec 14 07:32:56 PM IST 2026 ===
+--- on-host state ---
+Warning: Permanently added '54.160.61.233' (ED25519) to the list of known hosts.
+authorized_keys:
+total 8
+drwx------ 2 gregor gregor 4096 Dec 14 13:56 .
+drwxr-x--- 7 gregor gregor 4096 Dec 14 13:33 ..
+content dir:
+total 12
+drwxr-xr-x 2 www-data www-data 4096 Dec 14 13:56 .
+drwxr-xr-x 5 www-data www-data 4096 Dec 14 13:21 ..
+-rw-rw-rw- 1 www-data www-data    4 Jan  1  2049 test.html
+tmp probes:
+ls: cannot access '/tmp/q_probe.txt': No such file or directory
+ls: cannot access '/tmp/queued_probe.txt': No such file or directory
+flags still present:
+/home/gregor/user.txt 33 bytes gregor:gregor 644
+/root/root.txt 33 bytes root:root 600
+--- queue state ---
+{'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0'}

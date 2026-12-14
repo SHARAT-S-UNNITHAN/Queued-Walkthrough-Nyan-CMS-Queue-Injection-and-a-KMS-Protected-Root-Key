@@ -1,0 +1,46 @@
+Warning: Permanently added '54.160.61.233' (ED25519) to the list of known hosts.
+=== ~/.aws ===
+total 20
+drwx------ 3 gregor gregor 4096 Dec 14 13:22 .
+drwxr-x--- 7 gregor gregor 4096 Dec 14 13:33 ..
+drwxrwxr-x 3 gregor gregor 4096 Dec 14 13:22 cli
+-rw------- 1 gregor gregor   39 Dec 14 13:21 config
+-rw------- 1 gregor gregor  112 Dec 14 13:21 credentials
+--- config ---
+[default]
+region=us-east-1
+output=json
+--- credentials ---
+[default]
+aws_access_key_id=AKIA****************
+aws_secret_access_key=[REDACTED-AWS-SECRET]
+=== /opt ===
+total 16
+drwxr-xr-x  3 root     root     4096 Dec 14 13:21 .
+drwxr-xr-x 22 root     root     4096 Dec 14 13:20 ..
+drwxr-xr-x  5 www-data www-data 4096 Dec 14 13:21 nyan-cms
+-rwxr-xr-x  1 root     root      524 Dec 14 13:21 report.sh
+=== report.sh ===
+-rwxr-xr-x 1 root root 524 Dec 14 13:21 /opt/report.sh
+=== app.py ===
+-rw-rw-rw- 1 www-data www-data 1879 Jan  1  2049 /opt/nyan-cms/app.py
+
+from flask import Flask, render_template, request, redirect, url_for, flash
+from pathlib import Path
+from werkzeug.utils import secure_filename
+import os
+
+app = Flask(__name__)
+app.secret_key = "nyan-cms-secret-key"
+
+CONTENT_DIR = Path(app.root_path) / "content"
+CONTENT_DIR.mkdir(exist_ok=True)
+
+DISALLOWED_EXTENSIONS = {
+    ".py"
+}
+
+
+def get_safe_path(filename):
+
+    if not filename:

@@ -1,0 +1,36 @@
+
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#0b0f14;}
+.card{width:1100px;background:#0d1117;border:1px solid #30363d;border-radius:12px;overflow:hidden;margin:0;}
+.bar{height:40px;background:#161b22;display:flex;align-items:center;padding:0 16px;gap:9px;border-bottom:1px solid #30363d;}
+.dot{width:13px;height:13px;border-radius:50%;}
+.t{margin-left:14px;color:#8b949e;font:13px 'DejaVu Sans Mono',monospace;}
+pre{margin:0;padding:22px 24px;font:15px/1.6 'DejaVu Sans Mono',monospace;color:#c9d1d9;white-space:pre-wrap;word-break:break-word;}
+.p{color:#7ee787;font-weight:bold;} .c{color:#79c0ff;}
+.g{color:#8b949e;} .r{color:#ff7b72;font-weight:bold;}
+.y{color:#e3b341;} .f{color:#d2a8ff;font-weight:bold;}
+.w{color:#ffffff;font-weight:bold;}
+</style></head><body>
+<div class="card">
+ <div class="bar"><span class="dot" style="background:#ff5f56"></span>
+ <span class="dot" style="background:#ffbd2e"></span>
+ <span class="dot" style="background:#27c93f"></span>
+ <span class="t">phase 7 // cloud pivot: S3 backup + KMS</span></div>
+<pre>
+<span class="p">$</span> <span class="c">aws s3 ls</span>
+2026-12-14 13:20:04 <span class="y">backups-53584fc8</span>
+
+<span class="p">$</span> <span class="c">aws s3 ls s3://backups-53584fc8</span>
+<span class="y">access.enc</span>
+nyan-cms/nyan-cms-build.zip
+
+<span class="p">$</span> <span class="c">cat access.enc</span>
+{"CiphertextBlob":"AQICAHgV...","EncryptionAlgorithm":"SYMMETRIC_DEFAULT",
+ "KeyId":"arn:aws:kms:us-east-1:162975888393:key/38264e5b-..."}
+
+<span class="p">$</span> <span class="c">kms decrypt --ciphertext-blob fileb://access.enc</span>
+<span class="w">-----BEGIN OPENSSH PRIVATE KEY-----</span>
+<span class="g">[ root@queued private key - redacted in this document ]</span>
+<span class="w">-----END OPENSSH PRIVATE KEY-----</span>
+</pre>
+</div></body></html>

@@ -1,0 +1,126 @@
+Warning: Permanently added '54.160.61.233' (ED25519) to the list of known hosts.
+=== SUID ===
+/snap/core22/3177/usr/bin/chfn
+/snap/core22/3177/usr/bin/chsh
+/snap/core22/3177/usr/bin/gpasswd
+/snap/core22/3177/usr/bin/mount
+/snap/core22/3177/usr/bin/newgrp
+/snap/core22/3177/usr/bin/passwd
+/snap/core22/3177/usr/bin/su
+/snap/core22/3177/usr/bin/sudo
+/snap/core22/3177/usr/bin/umount
+/snap/core22/3177/usr/lib/dbus-1.0/dbus-daemon-launch-helper
+/snap/core22/3177/usr/lib/openssh/ssh-keysign
+/snap/core22/3177/usr/libexec/polkit-agent-helper-1
+/usr/lib/dbus-1.0/dbus-daemon-launch-helper
+/usr/lib/openssh/ssh-keysign
+/usr/lib/polkit-1/polkit-agent-helper-1
+/usr/bin/umount
+/usr/bin/fusermount3
+/usr/bin/passwd
+/usr/bin/sudo
+/usr/bin/newgrp
+/usr/bin/su
+/usr/bin/chsh
+/usr/bin/mount
+/usr/bin/chfn
+/usr/bin/gpasswd
+=== caps ===
+/snap/core22/3177/usr/bin/ping cap_net_raw=ep
+/snap/snapd/28332/usr/lib/snapd/snap-confine cap_chown,cap_dac_override,cap_dac_read_search,cap_fowner,cap_setgid,cap_setuid,cap_sys_chroot,cap_sys_ptrace,cap_sys_admin,cap_sys_resource=p
+/usr/lib/snapd/snap-confine cap_chown,cap_dac_override,cap_dac_read_search,cap_fowner,cap_setgid,cap_setuid,cap_sys_chroot,cap_sys_ptrace,cap_sys_admin,cap_sys_resource=p
+/usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-ptp-helper cap_net_bind_service,cap_net_admin,cap_sys_nice=ep
+/usr/bin/mtr-packet cap_net_raw=ep
+/usr/bin/ping cap_net_raw=ep
+=== sudoers readable? ===
+-r--r----- 1 root root 1800 Jan 29  2024 /etc/sudoers
+
+ls: cannot open directory '/etc/sudoers.d': Permission denied
+=== root dir ===
+ls: cannot open directory '/root': Permission denied
+=== app.py full ===
+
+from flask import Flask, render_template, request, redirect, url_for, flash
+from pathlib import Path
+from werkzeug.utils import secure_filename
+import os
+
+app = Flask(__name__)
+app.secret_key = "nyan-cms-secret-key"
+
+CONTENT_DIR = Path(app.root_path) / "content"
+CONTENT_DIR.mkdir(exist_ok=True)
+
+DISALLOWED_EXTENSIONS = {
+    ".py"
+}
+
+
+def get_safe_path(filename):
+
+    if not filename:
+        return None
+
+    filepath = CONTENT_DIR / filename
+
+    if filepath.suffix.lower() in DISALLOWED_EXTENSIONS:
+        return None
+
+    return filepath
+
+
+def get_files():
+    return sorted(
+        file.name
+        for file in CONTENT_DIR.iterdir()
+        if file.is_file()
+        and file.suffix.lower() not in DISALLOWED_EXTENSIONS
+    )
+
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+
+@app.route("/editor", methods=["GET", "POST"])
+def editor():
+
+    if request.method == "POST":
+        filename = request.form.get("filename", "")
+        content = request.form.get("content", "")
+
+        filepath = get_safe_path(filename)
+
+        if filepath is None:
+            flash("Invalid filename or file type!")
+            return redirect(url_for("editor"))
+
+        filepath.write_text(content, encoding="utf-8")
+
+        flash(f"Yay! {filename} was saved successfully! ♡")
+
+        return redirect(url_for("editor", file=filename))
+
+    filename = request.args.get("file", "")
+    content = ""
+
+    if filename:
+        filepath = get_safe_path(filename)
+
+        if filepath and filepath.is_file():
+            filename = filepath.name
+            content = filepath.read_text(encoding="utf-8")
+        else:
+            flash("File not found!")
+
+    return render_template(
+        "editor.html",
+        filename=filename,
+        content=content,
+        files=get_files()
+    )
+
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', port=8080)

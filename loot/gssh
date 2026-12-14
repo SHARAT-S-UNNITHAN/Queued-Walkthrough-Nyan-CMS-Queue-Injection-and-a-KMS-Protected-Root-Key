@@ -1,0 +1,2 @@
+#!/bin/bash
+exec ssh -i /home/shrdx/Queued/loot/gregor_key -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes -o ConnectTimeout=10 gregor@54.160.61.233 "$@"

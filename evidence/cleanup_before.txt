@@ -1,0 +1,11 @@
+Warning: Permanently added '54.160.61.233' (ED25519) to the list of known hosts.
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBV7fdO0f8fbzYFwxoqn7eidUDKGlrOJbyutxMPbzGKY shrdx@kali-queued$
+--- content dir ---
+total 16
+drwxr-xr-x 2 www-data www-data 4096 Dec 14 13:26 .
+drwxr-xr-x 5 www-data www-data 4096 Dec 14 13:21 ..
+-rw-r--r-- 1 www-data www-data   13 Dec 14 13:26 probe1.html
+-rw-rw-rw- 1 www-data www-data    4 Jan  1  2049 test.html
+--- tmp ---
+-rw-rw-r-- 1 gregor   gregor   21 Dec 14 13:36 /tmp/q_probe.txt
+-rw-r--r-- 1 www-data www-data 18 Dec 14 13:27 /tmp/queued_probe.txt

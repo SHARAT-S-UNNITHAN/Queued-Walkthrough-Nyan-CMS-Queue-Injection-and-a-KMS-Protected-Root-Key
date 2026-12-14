@@ -1,0 +1,28 @@
+Warning: Permanently added '54.160.61.233' (ED25519) to the list of known hosts.
+=== id ===
+uid=1001(gregor) gid=1001(gregor) groups=1001(gregor)
+=== uname ===
+Linux ip-10-20-1-223 7.0.0-1021-aws #22~24.04.1-Ubuntu SMP PREEMPT Wed Dec  2 14:32:18 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+=== user.txt ===
+6455efc98c9902567ebaccc61dc17124
+=== home ===
+total 44
+drwxr-x--- 7 gregor gregor 4096 Dec 14 13:33 .
+drwxr-xr-x 4 root   root   4096 Dec 14 13:21 ..
+drwx------ 3 gregor gregor 4096 Dec 14 13:22 .aws
+-rw-r--r-- 1 gregor gregor  220 Mar 31  2024 .bash_logout
+-rw-r--r-- 1 gregor gregor 3771 Mar 31  2024 .bashrc
+drwx------ 2 gregor gregor 4096 Dec 14 13:33 .cache
+-rw-r--r-- 1 gregor gregor  807 Mar 31  2024 .profile
+drwx------ 2 gregor gregor 4096 Dec 14 13:33 .ssh
+drwxr-xr-x 2 gregor gregor 4096 Dec 14 13:21 reports
+drwx------ 3 gregor gregor 4096 Dec 14 13:22 snap
+-rw-r--r-- 1 gregor gregor   33 Dec 14 13:21 user.txt
+=== reports ===
+total 8
+drwxr-xr-x 2 gregor gregor 4096 Dec 14 13:21 .
+drwxr-x--- 7 gregor gregor 4096 Dec 14 13:33 ..
+=== sudo -n -l ===
+sudo: a password is required
+=== groups ===
+gregor

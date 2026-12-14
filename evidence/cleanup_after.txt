@@ -1,0 +1,12 @@
+Warning: Permanently added '54.160.61.233' (ED25519) to the list of known hosts.
+--- after cleanup ---
+total 8
+drwx------ 2 gregor gregor 4096 Dec 14 13:56 .
+drwxr-x--- 7 gregor gregor 4096 Dec 14 13:33 ..
+total 12
+drwxr-xr-x 2 www-data www-data 4096 Dec 14 13:56 .
+drwxr-xr-x 5 www-data www-data 4096 Dec 14 13:21 ..
+-rw-rw-rw- 1 www-data www-data    4 Jan  1  2049 test.html
+ls: cannot access '/tmp/q_probe.txt': No such file or directory
+ls: cannot access '/tmp/queued_probe.txt': No such file or directory
+queue-message files should be gone

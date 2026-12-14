@@ -1,0 +1,34 @@
+
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#0b0f14;}
+.card{width:1100px;background:#0d1117;border:1px solid #30363d;border-radius:12px;overflow:hidden;margin:0;}
+.bar{height:40px;background:#161b22;display:flex;align-items:center;padding:0 16px;gap:9px;border-bottom:1px solid #30363d;}
+.dot{width:13px;height:13px;border-radius:50%;}
+.t{margin-left:14px;color:#8b949e;font:13px 'DejaVu Sans Mono',monospace;}
+pre{margin:0;padding:22px 24px;font:15px/1.6 'DejaVu Sans Mono',monospace;color:#c9d1d9;white-space:pre-wrap;word-break:break-word;}
+.p{color:#7ee787;font-weight:bold;} .c{color:#79c0ff;}
+.g{color:#8b949e;} .r{color:#ff7b72;font-weight:bold;}
+.y{color:#e3b341;} .f{color:#d2a8ff;font-weight:bold;}
+.w{color:#ffffff;font-weight:bold;}
+</style></head><body>
+<div class="card">
+ <div class="bar"><span class="dot" style="background:#ff5f56"></span>
+ <span class="dot" style="background:#ffbd2e"></span>
+ <span class="dot" style="background:#27c93f"></span>
+ <span class="t">phase 6 // the &#x27;queued&#x27; write primitive</span></div>
+<pre>
+<span class="p">$</span> <span class="c">cat /opt/report.sh</span>
+report=$(aws sqs receive-message \
+    --queue-url 'https://sqs.us-east-1.amazonaws.com/162975888393/reports' ...)
+filename=$(echo "$report" | cut -d ',' -f 1 | cut -d '=' -f 2)
+content=$(echo "$report" | cut -d ',' -f 2- | cut -d '=' -f 2-)
+<span class="r">echo "$content" > "/home/gregor/reports/$filename"</span>
+
+<span class="g"># crontab: */1 * * * * gregor /bin/bash /opt/report.sh</span>
+<span class="p">$</span> <span class="c">python3 send.py   # filename=../../../../tmp/q_probe.txt</span>
+sent: 55af52ac-067f-4ef3-872e-04ad9a4b66f2
+
+<span class="p">$</span> <span class="c">curl '.../editor?file=/tmp/q_probe.txt'</span>
+<span class="w">QUEUE-WRITE-OK-12345</span>   <span class="p">&lt;- arbitrary write as gregor CONFIRMED</span>
+</pre>
+</div></body></html>

@@ -1,0 +1,4 @@
+[gregor] DECRYPT OK key=arn:aws:kms:us-east-1:162975888393:key/38264e5b-4d21-4b76-ac4e-57b3edfff4e7
+[gregor] PLAINTEXT: [OPENSSH PRIVATE KEY REDACTED]
+
+[web] ERR: An error occurred (AccessDeniedException) when calling the Decrypt operation: User: arn:aws:iam::162975888393:user/web is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:us-east-1:162975888393:key/38264e5b-4d21-4b76-ac4e-57b3edfff4e7 with an explicit deny in an identity-based policy. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/do6pakm90yked12i0jomeenp3 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: do6pakm90yked12i0jomeenp3

@@ -1,0 +1,16 @@
+STS: {'UserId': 'AIDASL4Q6WQE7DJST2RRT', 'Account': '162975888393', 'Arn': 'arn:aws:iam::162975888393:user/web', 'ResponseMetadata': {'RequestId': '817952bb-e787-4f81-ad60-5227035c1bf2', 'HTTPStatusCode': 200, 'HTTPHeaders': {'x-amzn-requestid': '817952bb-e787-4f81-ad60-5227035c1bf2', 'x-amz-sts-extended-request-id': 'MTp1cy1lYXN0LTE6UzoxNzk3MjU0OTAwOTUxOlI6Y3JtUlpzbmg=', 'content-type': 'text/xml', 'content-length': '400', 'date': 'Mon, 14 Dec 2026 13:28:20 GMT'}, 'RetryAttempts': 0}}
+QUEUES: ['https://sqs.us-east-1.amazonaws.com/162975888393/reports']
+ATTRS: {
+  "QueueArn": "arn:aws:sqs:us-east-1:162975888393:reports",
+  "ApproximateNumberOfMessages": "0",
+  "ApproximateNumberOfMessagesNotVisible": "0",
+  "ApproximateNumberOfMessagesDelayed": "0",
+  "CreatedTimestamp": "1797254403",
+  "LastModifiedTimestamp": "1797254403",
+  "VisibilityTimeout": "30",
+  "MaximumMessageSize": "262144",
+  "MessageRetentionPeriod": "345600",
+  "DelaySeconds": "0",
+  "ReceiveMessageWaitTimeSeconds": "0",
+  "SqsManagedSseEnabled": "true"
+}
